@@ -1,5 +1,6 @@
 import csv
 from io import StringIO
+from typing import Annotated
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import PlainTextResponse
@@ -7,7 +8,6 @@ from fastapi.responses import PlainTextResponse
 from health_ai.document_extractor import ExtractionResult, TextExtractionRequest, get_extractor
 from health_ai.document_extractor.ocr import OcrUnavailableError, extract_text
 from health_ai.product_matcher import BatchMatchRequest, MatchRequest, ProductMatch, ProductMatcher
-
 
 app = FastAPI(
     title="Health AI Workbench",
@@ -31,7 +31,7 @@ def extract_document_text(payload: TextExtractionRequest) -> ExtractionResult:
 
 
 @app.post("/v1/documents/extract", response_model=ExtractionResult)
-async def extract_document(file: UploadFile = File(...)) -> ExtractionResult:
+async def extract_document(file: Annotated[UploadFile, File()]) -> ExtractionResult:
     if not file.filename:
         raise HTTPException(status_code=422, detail="A filename is required.")
     try:
@@ -56,7 +56,7 @@ def match_products(payload: BatchMatchRequest) -> list[list[ProductMatch]]:
 
 
 @app.post("/v1/products/match-csv", response_class=PlainTextResponse)
-async def match_products_csv(file: UploadFile = File(...), top_k: int = 1) -> str:
+async def match_products_csv(file: Annotated[UploadFile, File()], top_k: int = 1) -> str:
     if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(status_code=422, detail="Upload a CSV containing a query column.")
     rows = list(csv.DictReader(StringIO((await file.read()).decode("utf-8"))))

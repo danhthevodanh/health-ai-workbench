@@ -21,8 +21,8 @@ def extract_text(payload: bytes, filename: str) -> str:
             return text
         raise OcrUnavailableError("This PDF has no text layer; install Tesseract for scanned PDFs.")
     try:
-        from PIL import Image
         import pytesseract
+        from PIL import Image
     except ImportError as error:
         raise OcrUnavailableError(
             "Image OCR needs Pillow, pytesseract, and the Tesseract system binary. "

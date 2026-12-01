@@ -9,7 +9,6 @@ from health_ai.settings import settings
 
 from .models import CatalogProduct, ProductMatch
 
-
 STOP_WORDS = {"and", "the", "for", "with", "of", "to", "mg", "ml", "tab", "tablet"}
 ALIASES = {
     "acetaminophen": "paracetamol",
@@ -76,11 +75,23 @@ class ProductMatcher:
     def match(self, query: str, top_k: int = 5) -> list[ProductMatch]:
         query_tokens = tokenize(query)
         query_vector = Counter(query_tokens)
-        semantic_scores = self._semantic_scores(query) if self._semantic_model else [None] * len(self.catalog)
+        semantic_scores = (
+            self._semantic_scores(query)
+            if self._semantic_model
+            else [None] * len(self.catalog)
+        )
         matches: list[ProductMatch] = []
         for product, semantic_score in zip(self.catalog, semantic_scores, strict=True):
             product_text = " ".join(
-                value for value in [product.name, product.description, product.brand, product.strength, product.form] if value
+                value
+                for value in [
+                    product.name,
+                    product.description,
+                    product.brand,
+                    product.strength,
+                    product.form,
+                ]
+                if value
             )
             product_tokens = tokenize(product_text)
             lexical_score = _cosine(query_vector, Counter(product_tokens))
@@ -90,7 +101,11 @@ class ProductMatcher:
                     product=product,
                     score=round(float(score), 4),
                     lexical_score=round(lexical_score, 4),
-                    semantic_score=round(float(semantic_score), 4) if semantic_score is not None else None,
+                    semantic_score=(
+                        round(float(semantic_score), 4)
+                        if semantic_score is not None
+                        else None
+                    ),
                     matched_terms=sorted(set(query_tokens) & set(product_tokens)),
                 )
             )

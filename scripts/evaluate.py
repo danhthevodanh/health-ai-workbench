@@ -6,7 +6,6 @@ from pathlib import Path
 from health_ai.document_extractor.extractor import RuleBasedExtractor
 from health_ai.product_matcher.matcher import ProductMatcher
 
-
 ROOT = Path(__file__).parents[1]
 
 
@@ -22,7 +21,11 @@ def document_evaluation() -> dict[str, float | int]:
         for field, expected in case["expected"].items():
             correct += actual[field] == expected
             total += 1
-    return {"cases": len(cases), "field_accuracy": round(correct / total, 3), "p50_latency_ms": round(statistics.median(latencies), 2)}
+    return {
+        "cases": len(cases),
+        "field_accuracy": round(correct / total, 3),
+        "p50_latency_ms": round(statistics.median(latencies), 2),
+    }
 
 
 def product_evaluation() -> dict[str, float | int]:
@@ -37,8 +40,18 @@ def product_evaluation() -> dict[str, float | int]:
         skus = [item.product.sku for item in matches]
         hits_at_1 += skus[0] == case["expected_sku"]
         hits_at_3 += case["expected_sku"] in skus
-    return {"cases": len(cases), "precision_at_1": round(hits_at_1 / len(cases), 3), "recall_at_3": round(hits_at_3 / len(cases), 3), "p50_latency_ms": round(statistics.median(latencies), 2)}
+    return {
+        "cases": len(cases),
+        "precision_at_1": round(hits_at_1 / len(cases), 3),
+        "recall_at_3": round(hits_at_3 / len(cases), 3),
+        "p50_latency_ms": round(statistics.median(latencies), 2),
+    }
 
 
 if __name__ == "__main__":
-    print(json.dumps({"documents": document_evaluation(), "products": product_evaluation()}, indent=2))
+    print(
+        json.dumps(
+            {"documents": document_evaluation(), "products": product_evaluation()},
+            indent=2,
+        )
+    )

@@ -1,10 +1,10 @@
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 
 from pydantic import BaseModel, Field, field_validator
 
 
-class DocumentType(str, Enum):
+class DocumentType(StrEnum):
     pharmacy_license = "pharmacy_license"
     product_registration_certificate = "product_registration_certificate"
     invoice = "invoice"
