@@ -1,0 +1,13 @@
+sku,name,description,brand,strength,form
+MED-001,Paracetamol 500 mg Tablets,Analgesic and antipyretic tablets for oral use,Generic,500 mg,tablet
+MED-002,Ibuprofen 400 mg Tablets,Non-steroidal anti-inflammatory oral tablets,Generic,400 mg,tablet
+MED-003,Amoxicillin 500 mg Capsules,Broad spectrum antibiotic capsules,Generic,500 mg,capsule
+MED-004,Azithromycin 500 mg Tablets,Macrolide antibiotic oral tablets,Generic,500 mg,tablet
+MED-005,Metformin 500 mg Tablets,Oral glucose lowering medicine,Generic,500 mg,tablet
+MED-006,Omeprazole 20 mg Capsules,Proton pump inhibitor delayed release capsules,Generic,20 mg,capsule
+MED-007,Oral Rehydration Salts,Sachets for oral electrolyte replacement,Generic,ORS,sachet
+MED-008,Vitamin C 1000 mg Effervescent Tablets,Vitamin supplement dissolved in water,HealthPlus,1000 mg,effervescent tablet
+MED-009,Salbutamol Inhaler 100 mcg,Metered dose bronchodilator inhaler,AirCare,100 mcg,inhaler
+MED-010,Cetirizine 10 mg Tablets,Non-drowsy antihistamine allergy tablets,Generic,10 mg,tablet
+MED-011,Insulin Glargine 100 units/mL,Long acting injectable insulin pen,Generic,100 units/mL,injection pen
+MED-012,Sodium Chloride 0.9% Infusion,Sterile saline solution for intravenous infusion,Generic,0.9%,infusion

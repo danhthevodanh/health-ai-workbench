@@ -1,0 +1,14 @@
+[
+  {"query":"para 500mg tabs 100","expected_sku":"MED-001"},
+  {"query":"acetaminophen 500 milligram tablet","expected_sku":"MED-001"},
+  {"query":"ibu 400 mg oral tablets","expected_sku":"MED-002"},
+  {"query":"amoxycillin 500 caps","expected_sku":"MED-003"},
+  {"query":"azithro 500 tablet","expected_sku":"MED-004"},
+  {"query":"metformin hcl 500mg tabs","expected_sku":"MED-005"},
+  {"query":"omep 20mg delayed release caps","expected_sku":"MED-006"},
+  {"query":"oral hydration salt packets","expected_sku":"MED-007"},
+  {"query":"vit c 1g fizz tablets","expected_sku":"MED-008"},
+  {"query":"salbutamol mdi 100mcg","expected_sku":"MED-009"},
+  {"query":"cetirizine 10 mg anti allergy","expected_sku":"MED-010"},
+  {"query":"normal saline 0.9 infusion","expected_sku":"MED-012"}
+]
