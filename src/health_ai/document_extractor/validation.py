@@ -2,7 +2,6 @@ from datetime import date, datetime
 
 from .models import DocumentFields, DocumentType
 
-
 REQUIRED_FIELDS: dict[DocumentType, tuple[str, ...]] = {
     DocumentType.pharmacy_license: ("name", "license_or_registration_number", "address"),
     DocumentType.product_registration_certificate: (

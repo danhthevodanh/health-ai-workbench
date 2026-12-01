@@ -3,7 +3,6 @@ import os
 import requests
 import streamlit as st
 
-
 API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 st.set_page_config(page_title="Health AI Workbench", page_icon="🩺")
@@ -19,7 +18,11 @@ with document_tab:
         height=190,
     )
     if st.button("Extract fields", type="primary"):
-        response = requests.post(f"{API_URL}/v1/documents/extract-text", json={"ocr_text": text}, timeout=30)
+        response = requests.post(
+            f"{API_URL}/v1/documents/extract-text",
+            json={"ocr_text": text},
+            timeout=30,
+        )
         if response.ok:
             st.json(response.json())
         else:
@@ -34,7 +37,11 @@ with product_tab:
         if response.ok:
             st.dataframe(
                 [
-                    {"SKU": item["product"]["sku"], "Product": item["product"]["name"], "Score": item["score"]}
+                    {
+                        "SKU": item["product"]["sku"],
+                        "Product": item["product"]["name"],
+                        "Score": item["score"],
+                    }
                     for item in response.json()
                 ],
                 use_container_width=True,

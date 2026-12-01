@@ -11,7 +11,6 @@ from health_ai.settings import settings
 from .models import DocumentFields, DocumentType, ExtractionResult
 from .validation import validate_fields
 
-
 DATE_PATTERNS = (
     r"(?P<year>20\d{2})[-/.](?P<month>0?[1-9]|1[0-2])[-/.](?P<day>0?[1-9]|[12]\d|3[01])(?!\d)",
     r"(?P<day>0?[1-9]|[12]\d|3[01])[-/.](?P<month>0?[1-9]|1[0-2])[-/.](?P<year>20\d{2})(?!\d)",
@@ -72,12 +71,24 @@ class RuleBasedExtractor:
         document_type = _document_type(text, hint)
         dates = [_normalise_date(line) for line in text.splitlines()]
         dates = [item for item in dates if item]
-        product_codes = re.findall(r"(?im)\b(?:SKU|CODE|PRODUCT\s*CODE)\s*[:#-]?\s*([A-Z0-9-]{4,})", text)
+        product_codes = re.findall(
+            r"(?im)\b(?:SKU|CODE|PRODUCT\s*CODE)\s*[:#-]?\s*([A-Z0-9-]{4,})",
+            text,
+        )
         fields = DocumentFields(
-            name=_capture(text, ("licensee", "company", "business name", "supplier", "customer", "name")),
+            name=_capture(
+                text,
+                ("licensee", "company", "business name", "supplier", "customer", "name"),
+            ),
             license_or_registration_number=_capture(
                 text,
-                ("license number", "licence number", "registration number", "certificate number", "reg no"),
+                (
+                    "license number",
+                    "licence number",
+                    "registration number",
+                    "certificate number",
+                    "reg no",
+                ),
             ),
             issue_date=_normalise_date(
                 _capture(text, ("issue date", "issued on", "date issued")) or ""
